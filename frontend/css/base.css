@@ -1,0 +1,112 @@
+/* ============================================================
+   base.css — Reset + CSS Variables + Typography
+   श्रम सेतु (Shram Setu)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+/* ── Reset ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { min-height: 100vh; line-height: 1.6; }
+img, svg { display: block; max-width: 100%; }
+input, button, textarea, select { font: inherit; }
+a { text-decoration: none; color: inherit; }
+ul, ol { list-style: none; }
+
+/* ── Design Tokens ──────────────────────────────────────────── */
+:root {
+  --color-primary:      #1A73E8;
+  --color-primary-dark: #1557B0;
+  --color-primary-light:#EAF2FF;
+  --color-accent:       #34A853;
+  --color-accent-dark:  #1E7E34;
+  --color-accent-light: #E6F4EA;
+  --color-bg:           #FFFFFF;
+  --color-surface:      #F8F9FA;
+  --color-surface-2:    #F1F3F4;
+  --color-border:       #E8EAED;
+  --color-text:         #202124;
+  --color-text-muted:   #5F6368;
+  --color-danger:       #EA4335;
+  --color-warning:      #FBBC04;
+  --color-warning-light:#FFF8E1;
+
+  --font-hindi:   'Noto Sans Devanagari', sans-serif;
+  --font-english: 'Inter', sans-serif;
+
+  --radius-sm:  4px;
+  --radius:     8px;
+  --radius-lg:  12px;
+  --radius-xl:  20px;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow:    0 2px 8px rgba(0,0,0,0.10);
+  --shadow-lg: 0 4px 20px rgba(0,0,0,0.12);
+
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  16px;
+  --space-4:  24px;
+  --space-5:  40px;
+  --space-6:  64px;
+
+  --transition: 0.18s ease;
+  --max-width: 1100px;
+}
+
+/* ── Typography ─────────────────────────────────────────────── */
+body {
+  font-family: var(--font-hindi);
+  font-size: 18px;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+body.lang-en {
+  font-family: var(--font-english);
+  font-size: 16px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+h1 { font-size: clamp(28px, 6vw, 48px); }
+h2 { font-size: clamp(22px, 4vw, 36px); }
+h3 { font-size: clamp(18px, 3vw, 24px); }
+h4 { font-size: 18px; }
+
+p { line-height: 1.8; }
+
+.text-muted { color: var(--color-text-muted); }
+.text-primary { color: var(--color-primary); }
+.text-accent { color: var(--color-accent); }
+.text-danger { color: var(--color-danger); }
+.text-center { text-align: center; }
+
+/* ── Utilities ──────────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .container { padding: 0 var(--space-4); }
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

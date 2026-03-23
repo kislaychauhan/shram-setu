@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | श्रम सेतु</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #1A73E8; --primary-light: #EAF2FF; --primary-dark: #1557B0;
+      --accent: #34A853; --accent-light: #E6F4EA;
+      --danger: #EA4335; --danger-light: #FFEBEE;
+      --warning: #FBBC04; --warning-light: #FFF8E1;
+      --bg: #F1F3F4; --surface: #fff; --border: #E8EAED;
+      --text: #202124; --muted: #5F6368;
+      --sidebar-w: 220px;
+      --header-h: 60px;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); font-size: 14px; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── Auth Modal ─────────────── */
+    #auth-modal {
+      position: fixed; inset: 0; z-index: 9999;
+      background: linear-gradient(135deg, #0D47A1, #1A73E8);
+      display: flex; align-items: center; justify-content: center;
+    }
+    #auth-modal.hidden { display: none; }
+    .auth-card {
+      background: #fff; border-radius: 16px;
+      padding: 40px 36px; max-width: 380px; width: 90%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2); text-align: center;
+    }
+    .auth-card h2 { margin-bottom: 8px; font-size: 22px; }
+    .auth-card p { color: var(--muted); margin-bottom: 28px; font-size: 14px; }
+    .auth-input {
+      width: 100%; padding: 13px 16px; border: 2px solid var(--border);
+      border-radius: 8px; font-size: 16px; margin-bottom: 14px;
+      transition: border-color .18s;
+    }
+    .auth-input:focus { outline: none; border-color: var(--primary); }
+    .auth-btn {
+      width: 100%; padding: 13px; background: var(--primary);
+      color: #fff; border: none; border-radius: 8px; font-size: 16px;
+      font-weight: 600; cursor: pointer;
+    }
+    .auth-btn:hover { background: var(--primary-dark); }
+    #auth-error { color: var(--danger); font-size: 13px; margin-top: 10px; min-height: 18px; }
+
+    /* ── Layout ─────────────────── */
+    #app { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      width: var(--sidebar-w); background: #1A1A2E; color: rgba(255,255,255,.85);
+      position: fixed; top: 0; left: 0; bottom: 0; z-index: 10;
+      display: flex; flex-direction: column;
+      transition: transform .2s;
+    }
+    .sidebar-logo {
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .sidebar-logo .name { font-size: 18px; font-weight: 700; color: #fff; }
+    .sidebar-logo .sub { font-size: 11px; color: rgba(255,255,255,.5); }
+    .sidebar-nav { flex: 1; padding: 16px 12px; }
+    .nav-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 14px; border-radius: 8px; margin-bottom: 4px;
+      cursor: pointer; font-size: 14px; font-weight: 500;
+      color: rgba(255,255,255,.75); transition: background .15s, color .15s;
+    }
+    .nav-item:hover { background: rgba(255,255,255,.08); color: #fff; }
+    .nav-item.active { background: var(--primary); color: #fff; }
+    .nav-item svg { flex-shrink: 0; }
+    .sidebar-footer {
+      padding: 16px;
+      border-top: 1px solid rgba(255,255,255,.1);
+      font-size: 12px; color: rgba(255,255,255,.4);
+    }
+
+    .main-wrap { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; }
+
+    .topbar {
+      height: var(--header-h); background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; position: sticky; top: 0; z-index: 5;
+    }
+    .topbar-title { font-size: 18px; font-weight: 700; }
+    .topbar-actions { display: flex; gap: 10px; align-items: center; }
+
+    .page-body { padding: 24px; }
+
+    /* ── Stat Cards ─────────────── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px; margin-bottom: 28px;
+    }
+    .stat-card {
+      background: var(--surface); border-radius: 12px;
+      padding: 20px; border: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    }
+    .stat-label { font-size: 12px; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 8px; }
+    .stat-value { font-size: 30px; font-weight: 700; line-height: 1; }
+    .stat-sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .stat-card.blue .stat-value { color: var(--primary); }
+    .stat-card.green .stat-value { color: var(--accent); }
+    .stat-card.orange .stat-value { color: #E65100; }
+    .stat-card.red .stat-value { color: var(--danger); }
+
+    /* ── Filters ─────────────────── */
+    .filters {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      background: var(--surface); border-radius: 10px;
+      padding: 14px 16px; margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+    .filters input, .filters select {
+      padding: 8px 12px; border: 1.5px solid var(--border);
+      border-radius: 7px; font-size: 13px; font-family: inherit;
+      background: var(--bg); color: var(--text); min-width: 130px;
+    }
+    .filters input:focus, .filters select:focus { outline: none; border-color: var(--primary); }
+
+    /* ── Table ───────────────────── */
+    .table-wrap {
+      background: var(--surface); border-radius: 12px;
+      border: 1px solid var(--border); overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    }
+    .table-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 20px; border-bottom: 1px solid var(--border);
+    }
+    .table-title { font-size: 16px; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      background: var(--bg); padding: 11px 16px;
+      text-align: left; font-size: 12px; font-weight: 600;
+      color: var(--muted); text-transform: uppercase; letter-spacing: .04em;
+      border-bottom: 1px solid var(--border);
+    }
+    td { padding: 13px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #FAFAFA; }
+    .clickable-row { cursor: pointer; }
+
+    /* ── Badges ──────────────────── */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 10px; border-radius: 100px;
+      font-size: 11px; font-weight: 600; white-space: nowrap;
+    }
+    .badge-new { background: #E3F2FD; color: #1565C0; }
+    .badge-assigned { background: #FFF8E1; color: #F57F17; }
+    .badge-in_progress { background: #EDE7F6; color: #4527A0; }
+    .badge-resolved { background: var(--accent-light); color: #1B5E20; }
+    .badge-closed { background: #ECEFF1; color: #546E7A; }
+    .badge-pending { background: #FFF3E0; color: #E65100; }
+    .badge-verified { background: var(--accent-light); color: #1B5E20; }
+    .badge-rejected { background: var(--danger-light); color: #C62828; }
+
+    /* ── Detail Panel ────────────── */
+    .detail-overlay {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(0,0,0,.45);
+      display: flex; align-items: flex-start; justify-content: flex-end;
+    }
+    .detail-overlay.hidden { display: none; }
+    .detail-panel {
+      width: 420px; max-width: 95vw; height: 100vh;
+      background: var(--surface); overflow-y: auto;
+      box-shadow: -4px 0 30px rgba(0,0,0,.15);
+      animation: slideIn .2s ease;
+    }
+    @keyframes slideIn { from { transform: translateX(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+    .detail-head {
+      padding: 20px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; background: var(--surface); z-index: 2;
+    }
+    .detail-head h3 { font-size: 17px; }
+    .close-btn {
+      width: 32px; height: 32px; border-radius: 50%; border: none;
+      background: var(--bg); cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .detail-body { padding: 20px; }
+    .detail-row { display: flex; gap: 8px; margin-bottom: 14px; }
+    .detail-label { font-weight: 600; font-size: 13px; min-width: 110px; color: var(--muted); }
+    .detail-val { font-size: 13px; line-height: 1.5; }
+
+    /* ── Buttons ─────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px; border-radius: 7px; font-size: 13px;
+      font-weight: 600; cursor: pointer; border: none;
+      transition: background .15s, opacity .15s; font-family: inherit;
+      white-space: nowrap;
+    }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #2E7D32; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #C62828; }
+    .btn-ghost { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { background: var(--border); }
+    .btn-sm { padding: 5px 11px; font-size: 12px; border-radius: 6px; }
+    .btn-wa { background: #25D366; color: #fff; }
+    .btn-wa:hover { background: #1DA851; }
+
+    /* ── Forms in panel ─────────── */
+    .panel-select, .panel-input, .panel-textarea {
+      width: 100%; padding: 9px 12px; border: 1.5px solid var(--border);
+      border-radius: 7px; font-size: 13px; font-family: inherit;
+      background: var(--bg); margin-bottom: 10px; color: var(--text);
+    }
+    .panel-select:focus, .panel-input:focus, .panel-textarea:focus {
+      outline: none; border-color: var(--primary);
+    }
+    .panel-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; display: block; }
+    .panel-textarea { min-height: 80px; resize: vertical; }
+
+    /* ── Tabs ────────────────────── */
+    .tabs { display: flex; gap: 4px; background: var(--bg); border-radius: 10px; padding: 4px; margin-bottom: 20px; }
+    .tab {
+      flex: 1; padding: 9px 14px; border-radius: 7px;
+      border: none; cursor: pointer; font-size: 13px; font-weight: 600;
+      background: transparent; color: var(--muted); font-family: inherit;
+    }
+    .tab.active { background: var(--surface); color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+
+    /* ── Toast ───────────────────── */
+    #toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: #333; color: #fff; padding: 12px 24px; border-radius: 8px;
+      font-size: 14px; font-weight: 500; z-index: 9999;
+      opacity: 0; pointer-events: none; transition: opacity .25s;
+      white-space: nowrap;
+    }
+    #toast.show { opacity: 1; }
+
+    /* ── Empty State ─────────────── */
+    .empty-state {
+      padding: 60px 20px; text-align: center; color: var(--muted);
+    }
+    .empty-state svg { margin: 0 auto 16px; opacity: .35; }
+
+    /* ── Loading ─────────────────── */
+    .loading { padding: 40px; text-align: center; color: var(--muted); }
+    .spinner-dark {
+      display: inline-block; width: 22px; height: 22px;
+      border: 3px solid var(--border); border-top-color: var(--primary);
+      border-radius: 50%; animation: spin .7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: none; }
+      .main-wrap { margin-left: 0; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Auth Modal ───────────────────────────────────────────────────── -->
+<div id="auth-modal">
+  <div class="auth-card">
+    <div style="font-size:42px;margin-bottom:12px;">🔐</div>
+    <h2>Admin Login</h2>
+    <p>श्रम सेतु Admin Dashboard</p>
+    <input type="password" id="token-input" class="auth-input" placeholder="Enter admin token" autocomplete="current-password">
+    <button class="auth-btn" id="login-btn">Login →</button>
+    <div id="auth-error"></div>
+  </div>
+</div>
+
+<!-- ── App Shell ─────────────────────────────────────────────────────── -->
+<div id="app" style="display:none;">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="name">श्रम सेतु</div>
+      <div class="sub">Admin Dashboard</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-item active" data-page="overview" onclick="showPage('overview')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Overview
+      </div>
+      <div class="nav-item" data-page="submissions" onclick="showPage('submissions')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Submissions
+      </div>
+      <div class="nav-item" data-page="workers" onclick="showPage('workers')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        Workers
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div>Logged in as Admin</div>
+      <div style="margin-top:4px;cursor:pointer;color:rgba(255,255,255,.6);" onclick="logout()">Logout →</div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main-wrap">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <button onclick="document.getElementById('sidebar').classList.toggle('open')" style="display:none;background:none;border:none;cursor:pointer;" id="menu-toggle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <span class="topbar-title" id="page-title">Overview</span>
+      </div>
+      <div class="topbar-actions">
+        <span id="last-refresh" style="font-size:12px;color:var(--muted);"></span>
+        <button class="btn btn-ghost btn-sm" onclick="refreshCurrent()">↻ Refresh</button>
+        <a href="/" class="btn btn-ghost btn-sm" target="_blank">← Site</a>
+      </div>
+    </header>
+
+    <div class="page-body">
+
+      <!-- ── Overview Page ─────────────────────────────────────── -->
+      <div id="page-overview">
+        <div class="stats-grid" id="stats-grid">
+          <div class="loading"><span class="spinner-dark"></span></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;" id="recent-grids">
+          <!-- Recent submissions + workers loaded here -->
+        </div>
+      </div>
+
+      <!-- ── Submissions Page ──────────────────────────────────── -->
+      <div id="page-submissions" style="display:none;">
+        <div class="filters" id="sub-filters">
+          <input type="text" id="sub-search" placeholder="🔍 Search name, mobile, ticket…" oninput="debounceSubs()">
+          <select id="sub-status" onchange="loadSubmissions()">
+            <option value="">All Status</option>
+            <option value="new">New</option>
+            <option value="assigned">Assigned</option>
+            <option value="in_progress">In Progress</option>
+            <option value="resolved">Resolved</option>
+            <option value="closed">Closed</option>
+          </select>
+          <select id="sub-category" onchange="loadSubmissions()">
+            <option value="">All Categories</option>
+            <option value="work">Work</option>
+            <option value="payment">Payment</option>
+            <option value="safety">Safety</option>
+            <option value="document">Document</option>
+            <option value="contract">Contract</option>
+            <option value="location">Location</option>
+          </select>
+          <input type="date" id="sub-from" onchange="loadSubmissions()" style="min-width:130px;">
+          <input type="date" id="sub-to" onchange="loadSubmissions()" style="min-width:130px;">
+        </div>
+        <div class="table-wrap">
+          <div class="table-header">
+            <span class="table-title" id="sub-count">Submissions</span>
+            <button class="btn btn-primary btn-sm" onclick="loadSubmissions()">↻</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table id="sub-table">
+              <thead>
+                <tr>
+                  <th>Ticket</th><th>Name</th><th>Mobile</th><th>Issue</th><th>City</th><th>Urgency</th><th>Status</th><th>Date</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="sub-tbody"><tr><td colspan="9" class="loading"><span class="spinner-dark"></span></td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Workers Page ──────────────────────────────────────── -->
+      <div id="page-workers" style="display:none;">
+        <div class="filters">
+          <input type="text" id="worker-search" placeholder="🔍 Search name, mobile, skill…" oninput="debounceWorkers()">
+          <select id="worker-vstatus" onchange="loadWorkers()">
+            <option value="">All Verification</option>
+            <option value="pending">Pending</option>
+            <option value="verified">Verified</option>
+            <option value="rejected">Rejected</option>
+          </select>
+          <input type="text" id="worker-city" placeholder="City…" oninput="debounceWorkers()" style="min-width:120px;">
+        </div>
+        <div class="table-wrap">
+          <div class="table-header">
+            <span class="table-title" id="worker-count">Workers</span>
+            <button class="btn btn-primary btn-sm" onclick="loadWorkers()">↻</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table id="worker-table">
+              <thead>
+                <tr>
+                  <th>ID</th><th>Name</th><th>Mobile</th><th>Skills</th><th>City</th><th>Experience</th><th>Status</th><th>Joined</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="worker-tbody"><tr><td colspan="9" class="loading"><span class="spinner-dark"></span></td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── Detail Panel (Submission) ─────────────────────────────────────── -->
+<div class="detail-overlay hidden" id="sub-overlay" onclick="closePanelIfOverlay(event,'sub-overlay')">
+  <div class="detail-panel">
+    <div class="detail-head">
+      <h3 id="dp-ticket">Submission Detail</h3>
+      <button class="close-btn" onclick="closePanel('sub-overlay')">✕</button>
+    </div>
+    <div class="detail-body" id="dp-body"></div>
+  </div>
+</div>
+
+<!-- ── Detail Panel (Worker) ─────────────────────────────────────────── -->
+<div class="detail-overlay hidden" id="worker-overlay" onclick="closePanelIfOverlay(event,'worker-overlay')">
+  <div class="detail-panel">
+    <div class="detail-head">
+      <h3 id="wp-name">Worker Detail</h3>
+      <button class="close-btn" onclick="closePanel('worker-overlay')">✕</button>
+    </div>
+    <div class="detail-body" id="wp-body"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<script>
+// ─── State ─────────────────────────────────────────────────────────────
+const TOKEN_KEY = 'shram_admin_token';
+let adminToken = localStorage.getItem(TOKEN_KEY) || '';
+let currentPage = 'overview';
+let subDebounce, workerDebounce;
+
+// ─── Auth ───────────────────────────────────────────────────────────────
+async function checkAuth() {
+  if (!adminToken) return showAuth();
+  try {
+    const r = await apiFetch('/api/admin/stats');
+    if (r.success) initApp();
+    else { adminToken = ''; localStorage.removeItem(TOKEN_KEY); showAuth(); }
+  } catch { showAuth(); }
+}
+
+function showAuth() {
+  document.getElementById('auth-modal').classList.remove('hidden');
+  document.getElementById('app').style.display = 'none';
+}
+function initApp() {
+  document.getElementById('auth-modal').classList.add('hidden');
+  document.getElementById('app').style.display = 'flex';
+  showPage('overview');
+}
+function logout() {
+  adminToken = ''; localStorage.removeItem(TOKEN_KEY);
+  location.reload();
+}
+
+document.getElementById('login-btn').addEventListener('click', async () => {
+  const t = document.getElementById('token-input').value.trim();
+  const errEl = document.getElementById('auth-error');
+  errEl.textContent = '';
+  if (!t) return (errEl.textContent = 'Please enter the admin token.');
+  try {
+    const r = await fetch('/api/admin/verify-token', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ token: t })
+    });
+    const j = await r.json();
+    if (j.success) { adminToken = t; localStorage.setItem(TOKEN_KEY, t); initApp(); }
+    else errEl.textContent = 'Invalid token. Try again.';
+  } catch { errEl.textContent = 'Network error. Check backend.'; }
+});
+document.getElementById('token-input').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('login-btn').click(); });
+
+// ─── API Helper ─────────────────────────────────────────────────────────
+async function apiFetch(url, opts = {}) {
+  const r = await fetch(url, {
+    ...opts,
+    headers: { 'Content-Type':'application/json', 'Authorization':`Bearer ${adminToken}`, ...(opts.headers||{}) }
+  });
+  return r.json();
+}
+
+// ─── Navigation ─────────────────────────────────────────────────────────
+function showPage(page) {
+  currentPage = page;
+  document.querySelectorAll('[id^="page-"]').forEach(el => el.style.display = 'none');
+  document.getElementById(`page-${page}`).style.display = 'block';
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.page === page));
+  const titles = { overview: 'Overview', submissions: 'Submissions', workers: 'Workers' };
+  document.getElementById('page-title').textContent = titles[page] || page;
+  document.getElementById('last-refresh').textContent = 'Refreshing…';
+
+  if (page === 'overview') loadOverview();
+  else if (page === 'submissions') loadSubmissions();
+  else if (page === 'workers') loadWorkers();
+}
+function refreshCurrent() { showPage(currentPage); }
+
+// ─── Overview ───────────────────────────────────────────────────────────
+async function loadOverview() {
+  const data = await apiFetch('/api/admin/stats');
+  if (!data.success) return;
+  const s = data.stats;
+  document.getElementById('stats-grid').innerHTML = `
+    <div class="stat-card blue"><div class="stat-label">New Today</div><div class="stat-value">${s.newToday}</div><div class="stat-sub">submissions</div></div>
+    <div class="stat-card orange"><div class="stat-label">Pending Verifications</div><div class="stat-value">${s.pendingVerifications}</div><div class="stat-sub">workers</div></div>
+    <div class="stat-card green"><div class="stat-label">Active Workers</div><div class="stat-value">${s.activeWorkers}</div><div class="stat-sub">verified</div></div>
+    <div class="stat-card green"><div class="stat-label">Resolved Cases</div><div class="stat-value">${s.resolvedTotal}</div><div class="stat-sub">total</div></div>
+    <div class="stat-card blue"><div class="stat-label">Total Submissions</div><div class="stat-value">${s.totalSubmissions}</div><div class="stat-sub">all time</div></div>
+    <div class="stat-card blue"><div class="stat-label">Total Workers</div><div class="stat-value">${s.totalWorkers}</div><div class="stat-sub">registered</div></div>
+  `;
+
+  // Status breakdown
+  const statusHtml = s.byStatus.map(row =>
+    `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+      <span class="badge badge-${row.status}">${row.status}</span>
+      <strong>${row.count}</strong>
+    </div>`
+  ).join('');
+
+  document.getElementById('recent-grids').innerHTML = `
+    <div class="table-wrap" style="padding:20px;">
+      <div class="table-title" style="margin-bottom:16px;">Status Breakdown</div>
+      ${statusHtml || '<div class="empty-state">No data yet</div>'}
+    </div>
+    <div class="table-wrap" style="padding:20px;">
+      <div class="table-title" style="margin-bottom:16px;">Quick Actions</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button class="btn btn-primary" onclick="showPage('submissions')">📋 View All Submissions</button>
+        <button class="btn btn-accent" onclick="showPage('workers')">👷 Manage Workers</button>
+        <a href="/" target="_blank" class="btn btn-ghost">🌐 View Website →</a>
+      </div>
+    </div>
+  `;
+  setRefreshTime();
+}
+
+// ─── Submissions ────────────────────────────────────────────────────────
+async function loadSubmissions() {
+  const search = document.getElementById('sub-search')?.value || '';
+  const status = document.getElementById('sub-status')?.value || '';
+  const category = document.getElementById('sub-category')?.value || '';
+  const from = document.getElementById('sub-from')?.value || '';
+  const to = document.getElementById('sub-to')?.value || '';
+  const params = new URLSearchParams({ limit: 100 });
+  if (search) params.set('search', search);
+  if (status) params.set('status', status);
+  if (category) params.set('category', category);
+  if (from) params.set('from_date', from);
+  if (to) params.set('to_date', to);
+
+  document.getElementById('sub-tbody').innerHTML = '<tr><td colspan="9" class="loading"><span class="spinner-dark"></span></td></tr>';
+  const data = await apiFetch('/api/admin/submissions?' + params.toString());
+  if (!data.success) return;
+
+  document.getElementById('sub-count').textContent = `Submissions (${data.total})`;
+  const tbody = document.getElementById('sub-tbody');
+
+  if (!data.submissions.length) {
+    tbody.innerHTML = `<tr><td colspan="9" class="empty-state">No submissions found.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = data.submissions.map(s => `
+    <tr class="clickable-row" onclick="openSubDetail(${s.id})">
+      <td><code style="font-size:12px;background:var(--bg);padding:3px 7px;border-radius:5px;">${s.ticket_id}</code></td>
+      <td><strong>${esc(s.name)}</strong></td>
+      <td><a href="tel:${s.mobile}" onclick="event.stopPropagation()" style="color:var(--primary);">${s.mobile}</a></td>
+      <td>${esc(s.issue_type || '')} ${s.category ? `<span style="color:var(--muted);font-size:11px;">/ ${s.category}</span>` : ''}</td>
+      <td>${esc(s.city || '—')}</td>
+      <td><span style="font-size:12px;">${urgencyIcon(s.urgency)} ${s.urgency || '—'}</span></td>
+      <td><span class="badge badge-${s.status}">${s.status}</span></td>
+      <td style="font-size:12px;color:var(--muted);">${fmtDate(s.created_at)}</td>
+      <td onclick="event.stopPropagation()" style="white-space:nowrap;">
+        <a href="https://wa.me/91${s.whatsapp || s.mobile}?text=${encodeURIComponent(`नमस्ते, आपकी समस्या ${s.ticket_id} के बारे में जानकारी देना चाहते हैं।`)}" target="_blank" class="btn btn-wa btn-sm">WA</a>
+        <button class="btn btn-ghost btn-sm" onclick="openSubDetail(${s.id})" style="margin-left:4px;">Edit</button>
+      </td>
+    </tr>
+  `).join('');
+  setRefreshTime();
+}
+
+function debounceSubs() { clearTimeout(subDebounce); subDebounce = setTimeout(loadSubmissions, 350); }
+
+let currentSubId = null;
+async function openSubDetail(id) {
+  currentSubId = id;
+  const data = await apiFetch('/api/admin/submissions?limit=200');
+  const sub = data.submissions?.find(s => s.id === id);
+  if (!sub) return;
+
+  document.getElementById('dp-ticket').textContent = sub.ticket_id;
+  document.getElementById('dp-body').innerHTML = `
+    <div style="margin-bottom:20px;">
+      ${detailRow('Name', esc(sub.name))}
+      ${detailRow('Mobile', `<a href="tel:${sub.mobile}" style="color:var(--primary);">${sub.mobile}</a>`)}
+      ${detailRow('WhatsApp', sub.whatsapp || sub.mobile)}
+      ${detailRow('Issue Type', sub.issue_type)}
+      ${detailRow('Category', sub.category || '—')}
+      ${detailRow('Subcategory', sub.subcategory || '—')}
+      ${detailRow('Urgency', `${urgencyIcon(sub.urgency)} ${sub.urgency || '—'}`)}
+      ${detailRow('City', sub.city || '—')}
+      ${detailRow('Area', sub.area || '—')}
+      ${detailRow('Pincode', sub.pincode || '—')}
+      ${detailRow('Language', sub.preferred_language || '—')}
+      ${detailRow('Status', `<span class="badge badge-${sub.status}">${sub.status}</span>`)}
+      ${detailRow('Assigned To', sub.assigned_to || '—')}
+      ${detailRow('Submitted', fmtDate(sub.created_at))}
+      ${sub.details ? `<div style="margin-bottom:14px;"><div class="detail-label" style="margin-bottom:6px;">Details</div><div style="background:var(--bg);padding:12px;border-radius:8px;font-size:13px;line-height:1.6;">${esc(sub.details)}</div></div>` : ''}
+    </div>
+
+    <div style="border-top:1px solid var(--border);padding-top:20px;">
+      <div style="font-weight:700;margin-bottom:14px;font-size:15px;">Update Status</div>
+
+      <label class="panel-label">Status</label>
+      <select id="dp-status" class="panel-select">
+        ${['new','assigned','in_progress','resolved','closed'].map(s => `<option value="${s}" ${sub.status===s?'selected':''}>${s}</option>`).join('')}
+      </select>
+
+      <label class="panel-label">Assigned To</label>
+      <input type="text" id="dp-assigned" class="panel-input" placeholder="Name of person assigned" value="${sub.assigned_to || ''}">
+
+      <label class="panel-label">Admin Note</label>
+      <textarea id="dp-note" class="panel-textarea" placeholder="Internal note…">${sub.admin_note || ''}</textarea>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="saveSubStatus(${sub.id})">Save Changes</button>
+        <a href="https://wa.me/91${sub.whatsapp||sub.mobile}?text=${encodeURIComponent(`नमस्ते ${sub.name} जी, आपकी समस्या (${sub.ticket_id}) के बारे में जानकारी देना चाहते हैं।`)}" target="_blank" class="btn btn-wa">
+          📲 WhatsApp
+        </a>
+        <a href="tel:${sub.mobile}" class="btn btn-ghost">📞 Call</a>
+      </div>
+    </div>
+  `;
+  document.getElementById('sub-overlay').classList.remove('hidden');
+}
+
+async function saveSubStatus(id) {
+  const status = document.getElementById('dp-status').value;
+  const assigned_to = document.getElementById('dp-assigned').value;
+  const admin_note = document.getElementById('dp-note').value;
+  const r = await apiFetch(`/api/admin/submissions/${id}`, {
+    method: 'PATCH', body: JSON.stringify({ status, assigned_to, admin_note })
+  });
+  if (r.success) { toast('✅ Updated!'); closePanel('sub-overlay'); loadSubmissions(); }
+  else toast('❌ Error: ' + (r.error || 'unknown'));
+}
+
+// ─── Workers ────────────────────────────────────────────────────────────
+async function loadWorkers() {
+  const search = document.getElementById('worker-search')?.value || '';
+  const vstatus = document.getElementById('worker-vstatus')?.value || '';
+  const city = document.getElementById('worker-city')?.value || '';
+  const params = new URLSearchParams({ limit: 100 });
+  if (search) params.set('search', search);
+  if (vstatus) params.set('verification_status', vstatus);
+  if (city) params.set('city', city);
+
+  document.getElementById('worker-tbody').innerHTML = '<tr><td colspan="9" class="loading"><span class="spinner-dark"></span></td></tr>';
+  const data = await apiFetch('/api/admin/workers?' + params.toString());
+  if (!data.success) return;
+
+  document.getElementById('worker-count').textContent = `Workers (${data.total})`;
+  const tbody = document.getElementById('worker-tbody');
+
+  if (!data.workers.length) {
+    tbody.innerHTML = `<tr><td colspan="9" class="empty-state">No workers found.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = data.workers.map(w => `
+    <tr class="clickable-row" onclick="openWorkerDetail(${w.id})">
+      <td><code style="font-size:12px;">#${w.id}</code></td>
+      <td><strong>${esc(w.name)}</strong></td>
+      <td><a href="tel:${w.mobile}" onclick="event.stopPropagation()" style="color:var(--primary);">${w.mobile}</a></td>
+      <td style="font-size:12px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(w.service_type||'')}</td>
+      <td>${esc(w.city||'—')}</td>
+      <td>${w.experience_years ? w.experience_years + ' yr' : 'New'}</td>
+      <td><span class="badge badge-${w.verification_status}">${w.verification_status}</span></td>
+      <td style="font-size:12px;color:var(--muted);">${fmtDate(w.created_at)}</td>
+      <td onclick="event.stopPropagation()" style="white-space:nowrap;">
+        ${w.verification_status !== 'verified' ? `<button class="btn btn-accent btn-sm" onclick="verifyWorker(${w.id},'verified')">✓ Verify</button>` : ''}
+        ${w.verification_status !== 'rejected' ? `<button class="btn btn-danger btn-sm" onclick="verifyWorker(${w.id},'rejected')" style="margin-left:4px;">✗</button>` : ''}
+      </td>
+    </tr>
+  `).join('');
+  setRefreshTime();
+}
+function debounceWorkers() { clearTimeout(workerDebounce); workerDebounce = setTimeout(loadWorkers, 350); }
+
+async function openWorkerDetail(id) {
+  const data = await apiFetch('/api/admin/workers?limit=200');
+  const w = data.workers?.find(x => x.id === id);
+  if (!w) return;
+
+  document.getElementById('wp-name').textContent = w.name;
+  document.getElementById('wp-body').innerHTML = `
+    <div style="margin-bottom:20px;">
+      ${detailRow('Name', esc(w.name))}
+      ${detailRow('Mobile', `<a href="tel:${w.mobile}" style="color:var(--primary);">${w.mobile}</a>`)}
+      ${detailRow('WhatsApp', w.whatsapp || w.mobile)}
+      ${detailRow('City', w.city || '—')}
+      ${detailRow('Area', w.area || '—')}
+      ${detailRow('Skills', esc(w.service_type || '—'))}
+      ${detailRow('Experience', w.experience_years ? w.experience_years + ' years' : 'New')}
+      ${detailRow('Wage', w.expected_wage || '—')}
+      ${detailRow('Timing', w.available_timings || '—')}
+      ${detailRow('Languages', w.languages || '—')}
+      ${detailRow('Status', `<span class="badge badge-${w.verification_status}">${w.verification_status}</span>`)}
+      ${detailRow('Joined', fmtDate(w.created_at))}
+    </div>
+
+    <div style="border-top:1px solid var(--border);padding-top:20px;">
+      <div style="font-weight:700;margin-bottom:14px;">Verification</div>
+      <label class="panel-label">Admin Note</label>
+      <textarea id="wp-note" class="panel-textarea" placeholder="Reason for verify/reject…">${w.admin_note||''}</textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+        <button class="btn btn-accent" onclick="verifyWorkerPanel(${w.id},'verified')">✓ Verify</button>
+        <button class="btn btn-danger" onclick="verifyWorkerPanel(${w.id},'rejected')">✗ Reject</button>
+        <a href="https://wa.me/91${w.whatsapp||w.mobile}?text=${encodeURIComponent(`नमस्ते ${w.name} जी, आपका श्रम सेतु पर रजिस्ट्रेशन सत्यापित हो गया है। जल्द ही काम की जानकारी मिलेगी।`)}" target="_blank" class="btn btn-wa">📲 WhatsApp</a>
+      </div>
+    </div>
+  `;
+  document.getElementById('worker-overlay').classList.remove('hidden');
+}
+
+async function verifyWorker(id, status) {
+  const r = await apiFetch(`/api/admin/workers/${id}/verify`, {
+    method: 'PATCH', body: JSON.stringify({ verification_status: status })
+  });
+  if (r.success) { toast(`✅ Worker ${status}!`); loadWorkers(); }
+  else toast('❌ Error');
+}
+async function verifyWorkerPanel(id, status) {
+  const note = document.getElementById('wp-note').value;
+  const r = await apiFetch(`/api/admin/workers/${id}/verify`, {
+    method: 'PATCH', body: JSON.stringify({ verification_status: status, admin_note: note })
+  });
+  if (r.success) { toast(`✅ Worker ${status}!`); closePanel('worker-overlay'); loadWorkers(); }
+  else toast('❌ Error');
+}
+
+// ─── Helpers ────────────────────────────────────────────────────────────
+function esc(s) { const d = document.createElement('div'); d.textContent = String(s||''); return d.innerHTML; }
+function fmtDate(dt) { if (!dt) return '—'; const d = new Date(dt); return d.toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'}); }
+function urgencyIcon(u) { return {today:'🔥','24h':'⏰',week:'📅',not_urgent:'🌿'}[u] || ''; }
+function detailRow(label, value) { return `<div class="detail-row"><span class="detail-label">${label}</span><span class="detail-val">${value}</span></div>`; }
+function setRefreshTime() { document.getElementById('last-refresh').textContent = 'Updated ' + new Date().toLocaleTimeString(); }
+
+function closePanel(id) { document.getElementById(id).classList.add('hidden'); }
+function closePanelIfOverlay(e, id) { if (e.target.id === id) closePanel(id); }
+
+let toastTimer;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+// ─── Init ────────────────────────────────────────────────────────────────
+checkAuth();
+</script>
+</body>
+</html>

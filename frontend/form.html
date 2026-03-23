@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>समस्या दर्ज करें | श्रम सेतु</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="/" class="navbar-logo">
+      <div class="logo-text">श्रम सेतु</div>
+    </a>
+    <div class="navbar-actions">
+      <div class="lang-toggle">
+        <button data-lang="hi" class="active">हिं</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <a href="/" class="btn btn-ghost btn-sm" data-hi="← वापस" data-en="← Back">← वापस</a>
+    </div>
+  </div>
+</nav>
+
+<main class="form-page">
+  <div class="form-container">
+
+    <!-- Progress -->
+    <div class="progress-wrap" style="margin-bottom:var(--space-4);">
+      <div class="progress-label">
+        <span data-hi="आपकी प्रगति" data-en="Your Progress">आपकी प्रगति</span>
+        <strong id="progress-step-label">1 / 8</strong>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width:12.5%"></div>
+      </div>
+    </div>
+
+    <!-- Global step error -->
+    <div id="step-error" class="form-error" style="font-size:15px;margin-bottom:var(--space-3);"></div>
+
+    <!-- ─── Step 1: मुझे क्या चाहिए? ───────────────────────────── -->
+    <div class="form-step" id="step-1">
+      <h2 class="form-step-title" data-hi="मुझे क्या चाहिए?" data-en="What do I need?">मुझे क्या चाहिए?</h2>
+      <p class="form-step-desc" data-hi="अपनी जरूरत या समस्या का प्रकार चुनें।" data-en="Choose the type of your need or problem.">अपनी जरूरत या समस्या का प्रकार चुनें।</p>
+
+      <div class="radio-grid">
+        <label class="radio-card">
+          <input type="radio" name="issue_type" data-field="issue_type" value="labor">
+          <div class="radio-card-body"><span class="card-icon">🔨</span><span class="card-label" data-hi="काम चाहिए" data-en="Need Work">काम चाहिए</span></div>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="issue_type" data-field="issue_type" value="payment">
+          <div class="radio-card-body"><span class="card-icon">💰</span><span class="card-label" data-hi="पैसे नहीं मिले" data-en="Not Paid">पैसे नहीं मिले</span></div>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="issue_type" data-field="issue_type" value="legal">
+          <div class="radio-card-body"><span class="card-icon">⚖️</span><span class="card-label" data-hi="कानूनी सलाह" data-en="Legal Advice">कानूनी सलाह</span></div>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="issue_type" data-field="issue_type" value="service">
+          <div class="radio-card-body"><span class="card-icon">🏗️</span><span class="card-label" data-hi="मजदूर चाहिए" data-en="Need Workers">मजदूर चाहिए</span></div>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="issue_type" data-field="issue_type" value="complaint">
+          <div class="radio-card-body"><span class="card-icon">📋</span><span class="card-label" data-hi="शिकायत" data-en="Complaint">शिकायत</span></div>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="issue_type" data-field="issue_type" value="urgent">
+          <div class="radio-card-body"><span class="card-icon">🚨</span><span class="card-label" data-hi="जरूरी मदद" data-en="Urgent Help">जरूरी मदद</span></div>
+        </label>
+      </div>
+
+      <div class="form-nav">
+        <div></div>
+        <button class="btn btn-primary" data-next="2" data-hi="आगे बढ़ें →" data-en="Next →">आगे बढ़ें →</button>
+      </div>
+    </div>
+
+    <!-- ─── Step 2: समस्या की श्रेणी ────────────────────────────── -->
+    <div class="form-step" id="step-2" hidden>
+      <h2 class="form-step-title" data-hi="समस्या की श्रेणी" data-en="Problem Category">समस्या की श्रेणी</h2>
+      <p class="form-step-desc" data-hi="आपकी समस्या किस बारे में है?" data-en="What is your issue about?">आपकी समस्या किस बारे में है?</p>
+
+      <div class="radio-grid">
+        <label class="radio-card">
+          <input type="radio" name="category" data-field="category" value="work">
+          <div class="radio-card-body"><span class="card-icon">👷</span><span class="card-label" data-hi="काम से जुड़ी" data-en="Work Related">काम से जुड़ी</span></div>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="category" data-field="category" value="payment">
+          <div class="radio-card-body"><span class="card-icon">💸</span><span class="card-label" data-hi="वेतन/पैसे" data-en="Wages/Money">वेतन/पैसे</span></div>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="category" data-field="category" value="safety">
+          <div class="radio-card-body"><span class="card-icon">🦺</span><span class="card-label" data-hi="सुरक्षा" data-en="Safety">सुरक्षा</span></div>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="category" data-field="category" value="document">
+          <div class="radio-card-body"><span class="card-icon">📄</span><span class="card-label" data-hi="दस्तावेज" data-en="Documents">दस्तावेज</span></div>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="category" data-field="category" value="contract">
+          <div class="radio-card-body"><span class="card-icon">📝</span><span class="card-label" data-hi="ठेका/अनुबंध" data-en="Contract">ठेका/अनुबंध</span></div>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="category" data-field="category" value="location">
+          <div class="radio-card-body"><span class="card-icon">📍</span><span class="card-label" data-hi="स्थान/शहर" data-en="Location/City">स्थान/शहर</span></div>
+        </label>
+      </div>
+
+      <div class="form-nav">
+        <button class="btn btn-ghost" data-back="1" data-hi="← पीछे" data-en="← Back">← पीछे</button>
+        <button class="btn btn-primary" data-next="3" data-hi="आगे बढ़ें →" data-en="Next →">आगे बढ़ें →</button>
+      </div>
+    </div>
+
+    <!-- ─── Step 3: विस्तार बताएं ───────────────────────────────── -->
+    <div class="form-step" id="step-3" hidden>
+      <h2 class="form-step-title" data-hi="विस्तार बताएं" data-en="Tell Us More">विस्तार बताएं</h2>
+      <p class="form-step-desc" data-hi="आपकी समस्या और क्या है? (वैकल्पिक)" data-en="What exactly is your issue? (Optional)">आपकी समस्या और क्या है? (वैकल्पिक)</p>
+
+      <div id="subcategory-grid" class="radio-grid">
+        <!-- Dynamically populated by form.js -->
+      </div>
+
+      <div class="form-nav">
+        <button class="btn btn-ghost" data-back="2" data-hi="← पीछे" data-en="← Back">← पीछे</button>
+        <button class="btn btn-primary" data-next="4" data-hi="आगे बढ़ें →" data-en="Next →">आगे बढ़ें →</button>
+      </div>
+    </div>
+
+    <!-- ─── Step 4: कितनी जल्दी? ────────────────────────────────── -->
+    <div class="form-step" id="step-4" hidden>
+      <h2 class="form-step-title" data-hi="कितनी जल्दी चाहिए?" data-en="How Urgently Do You Need Help?">कितनी जल्दी चाहिए?</h2>
+      <p class="form-step-desc" data-hi="आपकी तात्कालिकता बताएं।" data-en="Tell us your urgency.">आपकी तात्कालिकता बताएं।</p>
+
+      <div class="radio-grid">
+        <label class="radio-card">
+          <input type="radio" name="urgency" data-field="urgency" value="today">
+          <div class="radio-card-body"><span class="card-icon">🔥</span><span class="card-label" data-hi="आज ही चाहिए" data-en="Need Today">आज ही चाहिए</span></div>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="urgency" data-field="urgency" value="24h">
+          <div class="radio-card-body"><span class="card-icon">⏰</span><span class="card-label" data-hi="24 घंटे में" data-en="Within 24 Hours">24 घंटे में</span></div>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="urgency" data-field="urgency" value="week">
+          <div class="radio-card-body"><span class="card-icon">📅</span><span class="card-label" data-hi="इस हफ्ते" data-en="This Week">इस हफ्ते</span></div>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="urgency" data-field="urgency" value="not_urgent">
+          <div class="radio-card-body"><span class="card-icon">🌿</span><span class="card-label" data-hi="जल्दी नहीं" data-en="Not Urgent">जल्दी नहीं</span></div>
+        </label>
+      </div>
+
+      <div class="form-nav">
+        <button class="btn btn-ghost" data-back="3" data-hi="← पीछे" data-en="← Back">← पीछे</button>
+        <button class="btn btn-primary" data-next="5" data-hi="आगे बढ़ें →" data-en="Next →">आगे बढ़ें →</button>
+      </div>
+    </div>
+
+    <!-- ─── Step 5: आप कहाँ हैं? ───────────────────────────────── -->
+    <div class="form-step" id="step-5" hidden>
+      <h2 class="form-step-title" data-hi="आप कहाँ हैं?" data-en="Where Are You?">आप कहाँ हैं?</h2>
+      <p class="form-step-desc" data-hi="आपके शहर की जानकारी दें।" data-en="Tell us your city details.">आपके शहर की जानकारी दें।</p>
+
+      <div class="form-group">
+        <label class="form-label"><span data-hi="शहर" data-en="City">शहर</span> <span class="required">*</span></label>
+        <input type="text" class="form-input" data-field="city" data-ph-hi="जैसे: दिल्ली, मुंबई, पटना" data-ph-en="E.g. Delhi, Mumbai, Patna" placeholder="जैसे: दिल्ली, मुंबई, पटना">
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-hi="मोहल्ला / इलाका" data-en="Area / Locality">मोहल्ला / इलाका</label>
+        <input type="text" class="form-input" data-field="area" data-ph-hi="जैसे: लाजपत नगर, घाटकोपर" data-ph-en="E.g. Lajpat Nagar, Ghatkopar" placeholder="जैसे: लाजपत नगर, घाटकोपर">
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-hi="पिनकोड" data-en="Pincode">पिनकोड</label>
+        <input type="tel" class="form-input" data-field="pincode" inputmode="numeric" maxlength="6" data-ph-hi="6 अंकों का पिनकोड" data-ph-en="6-digit pincode" placeholder="6 अंकों का पिनकोड">
+      </div>
+
+      <div class="form-nav">
+        <button class="btn btn-ghost" data-back="4" data-hi="← पीछे" data-en="← Back">← पीछे</button>
+        <button class="btn btn-primary" data-next="6" data-hi="आगे बढ़ें →" data-en="Next →">आगे बढ़ें →</button>
+      </div>
+    </div>
+
+    <!-- ─── Step 6: आपकी जानकारी ─────────────────────────────────── -->
+    <div class="form-step" id="step-6" hidden>
+      <h2 class="form-step-title" data-hi="आपकी जानकारी" data-en="Your Information">आपकी जानकारी</h2>
+      <p class="form-step-desc" data-hi="हम आपसे संपर्क करने के लिए यह जानकारी चाहते हैं।" data-en="We need this information to contact you.">हम आपसे संपर्क करने के लिए यह जानकारी चाहते हैं।</p>
+
+      <div class="form-group">
+        <label class="form-label"><span data-hi="आपका नाम" data-en="Your Name">आपका नाम</span> <span class="required">*</span></label>
+        <input type="text" class="form-input" data-field="name" data-ph-hi="पूरा नाम लिखें" data-ph-en="Enter your full name" placeholder="पूरा नाम लिखें" autocomplete="name">
+        <div id="name-error" class="form-error"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label"><span data-hi="मोबाइल नंबर" data-en="Mobile Number">मोबाइल नंबर</span> <span class="required">*</span></label>
+        <input type="tel" class="form-input" data-field="mobile" inputmode="numeric" maxlength="10" data-ph-hi="10 अंकों का मोबाइल नंबर" data-ph-en="10-digit mobile number" placeholder="10 अंकों का मोबाइल नंबर" autocomplete="tel">
+        <div id="mobile-error" class="form-error"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-hi="WhatsApp नंबर (अगर अलग हो)" data-en="WhatsApp Number (if different)">WhatsApp नंबर (अगर अलग हो)</label>
+        <input type="tel" class="form-input" data-field="whatsapp" inputmode="numeric" maxlength="10" data-ph-hi="WhatsApp नंबर (वैकल्पिक)" data-ph-en="WhatsApp number (optional)" placeholder="WhatsApp नंबर (वैकल्पिक)">
+        <div class="form-hint" data-hi="खाली छोड़ने पर मोबाइल नंबर को WhatsApp माना जाएगा।" data-en="If left empty, mobile number will be used as WhatsApp.">खाली छोड़ने पर मोबाइल नंबर को WhatsApp माना जाएगा।</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-hi="पसंदीदा भाषा" data-en="Preferred Language">पसंदीदा भाषा</label>
+        <div class="form-select-wrap">
+          <select class="form-select" data-field="preferred_language">
+            <option value="hindi" data-hi="हिंदी" data-en="Hindi">हिंदी</option>
+            <option value="english" data-hi="अंग्रेजी" data-en="English">अंग्रेजी</option>
+            <option value="bhojpuri" data-hi="भोजपुरी" data-en="Bhojpuri">भोजपुरी</option>
+            <option value="marathi" data-hi="मराठी" data-en="Marathi">मराठी</option>
+            <option value="gujarati" data-hi="गुजराती" data-en="Gujarati">गुजराती</option>
+            <option value="bengali" data-hi="बंगाली" data-en="Bengali">बंगाली</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-nav">
+        <button class="btn btn-ghost" data-back="5" data-hi="← पीछे" data-en="← Back">← पीछे</button>
+        <button class="btn btn-primary" data-next="7" data-hi="आगे बढ़ें →" data-en="Next →">आगे बढ़ें →</button>
+      </div>
+    </div>
+
+    <!-- ─── Step 7: और जानकारी (optional) ─────────────────────────── -->
+    <div class="form-step" id="step-7" hidden>
+      <h2 class="form-step-title" data-hi="और जानकारी (वैकल्पिक)" data-en="More Details (Optional)">और जानकारी (वैकल्पिक)</h2>
+      <p class="form-step-desc" data-hi="अगर कुछ और बताना हो तो यहाँ लिखें।" data-en="If you want to add anything else, write it here.">अगर कुछ और बताना हो तो यहाँ लिखें।</p>
+
+      <div class="form-group">
+        <label class="form-label" data-hi="विस्तृत जानकारी" data-en="Detailed Description">विस्तृत जानकारी</label>
+        <textarea class="form-textarea" data-field="details" rows="4" data-ph-hi="अपनी समस्या विस्तार से बताएं... (वैकल्पिक)" data-ph-en="Describe your issue in detail... (optional)" placeholder="अपनी समस्या विस्तार से बताएं... (वैकल्पिक)"></textarea>
+        <div class="form-hint" data-hi="जितनी जानकारी देंगे, उतनी जल्दी मदद मिलेगी।" data-en="The more information you provide, the faster we can help.">जितनी जानकारी देंगे, उतनी जल्दी मदद मिलेगी।</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" data-hi="दस्तावेज या फोटो अपलोड करें (वैकल्पिक)" data-en="Upload Document or Photo (Optional)">दस्तावेज या फोटो अपलोड करें (वैकल्पिक)</label>
+        <label class="file-upload-label">
+          <input type="file" id="doc_upload" accept=".jpg,.jpeg,.png,.pdf,.webp" data-field="file">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span id="file-label-text" data-hi="फ़ाइल चुनें (JPG, PNG, PDF — अधिकतम 5MB)" data-en="Choose file (JPG, PNG, PDF — max 5MB)">फ़ाइल चुनें (JPG, PNG, PDF — अधिकतम 5MB)</span>
+        </label>
+      </div>
+
+      <div class="form-nav">
+        <button class="btn btn-ghost" data-back="6" data-hi="← पीछे" data-en="← Back">← पीछे</button>
+        <button class="btn btn-primary" data-next="8" data-hi="आगे बढ़ें →" data-en="Next →">आगे बढ़ें →</button>
+      </div>
+    </div>
+
+    <!-- ─── Step 8: सहमति + Submit ───────────────────────────────── -->
+    <div class="form-step" id="step-8" hidden>
+      <h2 class="form-step-title" data-hi="जमा करने से पहले" data-en="Before Submitting">जमा करने से पहले</h2>
+      <p class="form-step-desc" data-hi="कृपया पढ़ें और सहमति दें।" data-en="Please read and give your consent.">कृपया पढ़ें और सहमति दें।</p>
+
+      <!-- Summary -->
+      <div class="alert alert-info" style="margin-bottom:var(--space-4);">
+        <strong data-hi="आपकी जानकारी का सारांश:" data-en="Summary of Your Information:">आपकी जानकारी का सारांश:</strong>
+        <div id="form-summary" style="margin-top:8px;font-size:14px;line-height:1.8;"></div>
+      </div>
+
+      <div class="form-group" style="display:flex;gap:var(--space-2);align-items:flex-start;">
+        <input type="checkbox" id="consent1" style="width:22px;height:22px;min-width:22px;cursor:pointer;margin-top:3px;">
+        <label for="consent1" style="cursor:pointer;" data-hi="मैं सहमत हूं कि मेरी जानकारी केवल इस समस्या के समाधान के लिए उपयोग की जाएगी।" data-en="I agree that my information will be used only for resolving this issue.">मैं सहमत हूं कि मेरी जानकारी केवल इस समस्या के समाधान के लिए उपयोग की जाएगी।</label>
+      </div>
+      <div class="form-group" style="display:flex;gap:var(--space-2);align-items:flex-start;">
+        <input type="checkbox" id="consent2" style="width:22px;height:22px;min-width:22px;cursor:pointer;margin-top:3px;">
+        <label for="consent2" style="cursor:pointer;" data-hi="मैं सहमत हूं कि श्रम सेतु की टीम मुझसे WhatsApp या फोन पर संपर्क कर सकती है।" data-en="I agree that the Shram Setu team can contact me via WhatsApp or phone.">मैं सहमत हूं कि श्रम सेतु की टीम मुझसे WhatsApp या फोन पर संपर्क कर सकती है।</label>
+      </div>
+
+      <div class="form-nav">
+        <button class="btn btn-ghost" data-back="7" data-hi="← पीछे" data-en="← Back">← पीछे</button>
+        <button class="btn btn-accent btn-lg" id="submit-btn" style="flex:2;max-width:none;">
+          <span id="submit-btn-text" data-hi="जमा करें ✓" data-en="Submit ✓">जमा करें ✓</span>
+          <span id="submit-spinner" class="spinner" hidden></span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/91XXXXXXXXXX?text=नमस्ते" class="whatsapp-float" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script src="/js/lang.js" defer></script>
+<script src="/js/form.js" defer></script>
+<script>
+  // Show summary on step 8
+  document.addEventListener('DOMContentLoaded', () => {
+    const step8Btn = document.querySelector('[data-next="8"]');
+    if (step8Btn) {
+      step8Btn.addEventListener('click', () => {
+        setTimeout(() => {
+          const saved = localStorage.getItem('shram_form_v2');
+          if (!saved) return;
+          try {
+            const d = JSON.parse(saved);
+            const summary = document.getElementById('form-summary');
+            if (summary) {
+              const labels = {
+                issue_type: 'समस्या का प्रकार', category: 'श्रेणी',
+                subcategory: 'उपश्रेणी', urgency: 'तात्कालिकता',
+                city: 'शहर', area: 'इलाका', name: 'नाम', mobile: 'मोबाइल'
+              };
+              summary.innerHTML = Object.entries(labels)
+                .filter(([k]) => d[k])
+                .map(([k, v]) => `<span style="color:var(--color-text-muted)">${v}:</span> <strong>${d[k]}</strong>`)
+                .join(' &nbsp;|&nbsp; ');
+            }
+          } catch (e) {}
+        }, 100);
+      });
+    }
+    // File upload label update
+    document.getElementById('doc_upload')?.addEventListener('change', (e) => {
+      const label = document.getElementById('file-label-text');
+      if (label && e.target.files[0]) label.textContent = `✅ ${e.target.files[0].name}`;
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>मजदूर रजिस्ट्रेशन | श्रम सेतु</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="/" class="navbar-logo"><div class="logo-text">श्रम सेतु</div></a>
+    <div class="navbar-actions">
+      <div class="lang-toggle">
+        <button data-lang="hi" class="active">हिं</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <a href="/" class="btn btn-ghost btn-sm" data-hi="← होम" data-en="← Home">← होम</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Header Banner -->
+<div style="background:linear-gradient(135deg,#1B5E20,#34A853);color:#fff;padding:var(--space-5) 0;text-align:center;">
+  <div class="container">
+    <h1 style="font-size:clamp(22px,5vw,36px);margin-bottom:var(--space-2);" data-hi="मजदूर रजिस्ट्रेशन" data-en="Worker Registration">मजदूर रजिस्ट्रेशन</h1>
+    <p style="opacity:0.9;" data-hi="रजिस्टर करें और काम के अवसर पाएं — मुफ्त!" data-en="Register and get work opportunities — Free!">रजिस्टर करें और काम के अवसर पाएं — मुफ्त!</p>
+  </div>
+</div>
+
+<main class="form-page" style="background:var(--color-surface);padding:var(--space-5) 0 var(--space-6);">
+  <div class="form-container">
+
+    <!-- Perks -->
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-2);margin-bottom:var(--space-4);">
+      <div style="background:#E8F5E9;border-radius:var(--radius);padding:var(--space-3);text-align:center;font-size:14px;font-weight:600;color:#2E7D32;">✅ <span data-hi="मुफ्त रजिस्ट्रेशन" data-en="Free Registration">मुफ्त रजिस्ट्रेशन</span></div>
+      <div style="background:#E8F5E9;border-radius:var(--radius);padding:var(--space-3);text-align:center;font-size:14px;font-weight:600;color:#2E7D32;">✅ <span data-hi="सत्यापित काम" data-en="Verified Work">सत्यापित काम</span></div>
+      <div style="background:#E8F5E9;border-radius:var(--radius);padding:var(--space-3);text-align:center;font-size:14px;font-weight:600;color:#2E7D32;">✅ <span data-hi="WhatsApp ग्रुप" data-en="WhatsApp Group">WhatsApp ग्रुप</span></div>
+      <div style="background:#E8F5E9;border-radius:var(--radius);padding:var(--space-3);text-align:center;font-size:14px;font-weight:600;color:#2E7D32;">✅ <span data-hi="कानूनी सुरक्षा" data-en="Legal Protection">कानूनी सुरक्षा</span></div>
+    </div>
+
+    <form id="register-form" class="form-step" novalidate>
+      <h2 class="form-step-title" style="margin-bottom:var(--space-2);" data-hi="अपनी जानकारी भरें" data-en="Fill Your Information">अपनी जानकारी भरें</h2>
+      <p class="form-step-desc" data-hi="सभी * वाले खाने भरना जरूरी है।" data-en="All * fields are required.">सभी * वाले खाने भरना जरूरी है।</p>
+
+      <!-- Personal Info -->
+      <div style="border-bottom:1px solid var(--color-border);margin-bottom:var(--space-4);padding-bottom:var(--space-4);">
+        <h3 style="font-size:16px;margin-bottom:var(--space-3);color:var(--color-primary);" data-hi="व्यक्तिगत जानकारी" data-en="Personal Information">👤 <span data-hi="व्यक्तिगत जानकारी" data-en="Personal Information">व्यक्तिगत जानकारी</span></h3>
+
+        <div class="form-group">
+          <label class="form-label"><span data-hi="पूरा नाम" data-en="Full Name">पूरा नाम</span> <span class="required">*</span></label>
+          <input type="text" class="form-input" data-field="name" placeholder="पूरा नाम" autocomplete="name">
+          <div id="name-error" class="form-error"></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);">
+          <div class="form-group">
+            <label class="form-label"><span data-hi="मोबाइल नंबर" data-en="Mobile">मोबाइल नंबर</span> <span class="required">*</span></label>
+            <input type="tel" class="form-input" data-field="mobile" inputmode="numeric" maxlength="10" placeholder="मोबाइल नंबर" autocomplete="tel">
+            <div id="mobile-error" class="form-error"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-hi="WhatsApp नंबर" data-en="WhatsApp">WhatsApp नंबर</label>
+            <input type="tel" class="form-input" data-field="whatsapp" inputmode="numeric" maxlength="10" placeholder="WhatsApp (वैकल्पिक)">
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);">
+          <div class="form-group">
+            <label class="form-label" data-hi="शहर" data-en="City">शहर</label>
+            <input type="text" class="form-input" data-field="city" placeholder="आपका शहर">
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-hi="मोहल्ला / इलाका" data-en="Area">मोहल्ला / इलाका</label>
+            <input type="text" class="form-input" data-field="area" placeholder="इलाका">
+          </div>
+        </div>
+      </div>
+
+      <!-- Work Info -->
+      <div style="border-bottom:1px solid var(--color-border);margin-bottom:var(--space-4);padding-bottom:var(--space-4);">
+        <h3 style="font-size:16px;margin-bottom:var(--space-3);color:var(--color-primary);">🔨 <span data-hi="काम की जानकारी" data-en="Work Information">काम की जानकारी</span></h3>
+
+        <div class="form-group">
+          <label class="form-label"><span data-hi="आप कौन सा काम करते हैं?" data-en="What work do you do?">आप कौन सा काम करते हैं?</span> <span class="required">*</span></label>
+          <div class="form-hint" style="margin-bottom:var(--space-2);" data-hi="एक या अधिक चुन सकते हैं" data-en="You can choose one or more">एक या अधिक चुन सकते हैं</div>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-2);">
+            <label style="display:flex;align-items:center;gap:8px;padding:10px;border:1.5px solid var(--color-border);border-radius:var(--radius);cursor:pointer;">
+              <input type="checkbox" data-field="service_type" value="plumbing" style="width:18px;height:18px;">
+              <span data-hi="🔧 प्लंबर" data-en="🔧 Plumber">🔧 प्लंबर</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;padding:10px;border:1.5px solid var(--color-border);border-radius:var(--radius);cursor:pointer;">
+              <input type="checkbox" data-field="service_type" value="electrical" style="width:18px;height:18px;">
+              <span data-hi="⚡ इलेक्ट्रिशियन" data-en="⚡ Electrician">⚡ इलेक्ट्रिशियन</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;padding:10px;border:1.5px solid var(--color-border);border-radius:var(--radius);cursor:pointer;">
+              <input type="checkbox" data-field="service_type" value="construction" style="width:18px;height:18px;">
+              <span data-hi="🏗️ राजमिस्त्री" data-en="🏗️ Mason">🏗️ राजमिस्त्री</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;padding:10px;border:1.5px solid var(--color-border);border-radius:var(--radius);cursor:pointer;">
+              <input type="checkbox" data-field="service_type" value="painting" style="width:18px;height:18px;">
+              <span data-hi="🎨 पेंटर" data-en="🎨 Painter">🎨 पेंटर</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;padding:10px;border:1.5px solid var(--color-border);border-radius:var(--radius);cursor:pointer;">
+              <input type="checkbox" data-field="service_type" value="cleaning" style="width:18px;height:18px;">
+              <span data-hi="🧹 सफाई कर्मी" data-en="🧹 Cleaner">🧹 सफाई कर्मी</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;padding:10px;border:1.5px solid var(--color-border);border-radius:var(--radius);cursor:pointer;">
+              <input type="checkbox" data-field="service_type" value="loading" style="width:18px;height:18px;">
+              <span data-hi="📦 लोडिंग/अनलोडिंग" data-en="📦 Loading">📦 लोडिंग/अनलोडिंग</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;padding:10px;border:1.5px solid var(--color-border);border-radius:var(--radius);cursor:pointer;">
+              <input type="checkbox" data-field="service_type" value="welding" style="width:18px;height:18px;">
+              <span data-hi="🔥 वेल्डिंग" data-en="🔥 Welding">🔥 वेल्डिंग</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;padding:10px;border:1.5px solid var(--color-border);border-radius:var(--radius);cursor:pointer;">
+              <input type="checkbox" data-field="service_type" value="carpentry" style="width:18px;height:18px;">
+              <span data-hi="🪚 बढ़ई" data-en="🪚 Carpenter">🪚 बढ़ई</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;padding:10px;border:1.5px solid var(--color-border);border-radius:var(--radius);cursor:pointer;">
+              <input type="checkbox" data-field="service_type" value="security" style="width:18px;height:18px;">
+              <span data-hi="🛡️ सुरक्षा गार्ड" data-en="🛡️ Security Guard">🛡️ सुरक्षा गार्ड</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;padding:10px;border:1.5px solid var(--color-border);border-radius:var(--radius);cursor:pointer;">
+              <input type="checkbox" data-field="service_type" value="driver" style="width:18px;height:18px;">
+              <span data-hi="🚗 ड्राइवर" data-en="🚗 Driver">🚗 ड्राइवर</span>
+            </label>
+          </div>
+          <div id="service-error" class="form-error"></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);">
+          <div class="form-group">
+            <label class="form-label" data-hi="अनुभव (साल में)" data-en="Experience (Years)">अनुभव (साल में)</label>
+            <div class="form-select-wrap">
+              <select class="form-select" data-field="experience_years">
+                <option value="0" data-hi="नया / पहली बार" data-en="New / First Time">नया / पहली बार</option>
+                <option value="1" data-hi="1 साल" data-en="1 Year">1 साल</option>
+                <option value="2" data-hi="2 साल" data-en="2 Years">2 साल</option>
+                <option value="3" data-hi="3 साल" data-en="3 Years">3 साल</option>
+                <option value="5" data-hi="5 साल" data-en="5 Years">5 साल</option>
+                <option value="10" data-hi="10+ साल" data-en="10+ Years">10+ साल</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-hi="अपेक्षित मजदूरी" data-en="Expected Wage">अपेक्षित मजदूरी</label>
+            <input type="text" class="form-input" data-field="expected_wage" placeholder="जैसे: ₹500/दिन, ₹15,000/माह">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" data-hi="काम के घंटे (कब उपलब्ध हैं?)" data-en="Working Hours (When Available?)">काम के घंटे (कब उपलब्ध हैं?)</label>
+          <div class="form-select-wrap">
+            <select class="form-select" data-field="available_timings">
+              <option value="anytime" data-hi="कभी भी" data-en="Anytime">कभी भी</option>
+              <option value="morning" data-hi="सुबह (6am-12pm)" data-en="Morning (6am-12pm)">सुबह (6am-12pm)</option>
+              <option value="afternoon" data-hi="दोपहर (12pm-6pm)" data-en="Afternoon (12pm-6pm)">दोपहर (12pm-6pm)</option>
+              <option value="evening" data-hi="शाम (6pm-10pm)" data-en="Evening (6pm-10pm)">शाम (6pm-10pm)</option>
+              <option value="fulltime" data-hi="पूरे दिन" data-en="Full Day">पूरे दिन</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" data-hi="आप कौन सी भाषा बोलते हैं?" data-en="Which languages do you speak?">आप कौन सी भाषा बोलते हैं?</label>
+          <input type="text" class="form-input" data-field="languages" placeholder="जैसे: हिंदी, भोजपुरी, मराठी">
+        </div>
+      </div>
+
+      <!-- Documents -->
+      <div style="margin-bottom:var(--space-4);">
+        <h3 style="font-size:16px;margin-bottom:var(--space-3);color:var(--color-primary);">📎 <span data-hi="दस्तावेज (वैकल्पिक)" data-en="Documents (Optional)">दस्तावेज (वैकल्पिक)</span></h3>
+
+        <div class="form-group">
+          <label class="form-label" data-hi="पहचान पत्र (आधार/वोटर कार्ड)" data-en="ID Proof (Aadhaar/Voter Card)">पहचान पत्र (आधार/वोटर कार्ड)</label>
+          <label class="file-upload-label">
+            <input type="file" id="id_proof" accept=".jpg,.jpeg,.png,.pdf,.webp">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span id="id-proof-label" data-hi="पहचान पत्र अपलोड करें (JPG/PDF)" data-en="Upload ID Proof (JPG/PDF)">पहचान पत्र अपलोड करें (JPG/PDF)</span>
+          </label>
+          <div class="form-hint" data-hi="पहचान पत्र से सत्यापन तेजी से होगा।" data-en="ID proof speeds up verification.">पहचान पत्र से सत्यापन तेजी से होगा।</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" data-hi="अपनी फोटो" data-en="Your Photo">अपनी फोटो</label>
+          <label class="file-upload-label">
+            <input type="file" id="photo_upload" accept=".jpg,.jpeg,.png,.webp">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span id="photo-label" data-hi="फोटो अपलोड करें (JPG/PNG)" data-en="Upload Photo (JPG/PNG)">फोटो अपलोड करें (JPG/PNG)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Consent -->
+      <div class="form-group" style="display:flex;gap:var(--space-2);align-items:flex-start;background:var(--color-surface);padding:var(--space-3);border-radius:var(--radius);">
+        <input type="checkbox" id="worker-consent" style="width:22px;height:22px;min-width:22px;cursor:pointer;margin-top:3px;" required>
+        <label for="worker-consent" style="cursor:pointer;font-size:15px;" data-hi="मैं सहमत हूं कि मेरी जानकारी काम दिलाने के लिए उपयोग की जाएगी। श्रम सेतु की टीम मुझसे संपर्क कर सकती है।" data-en="I agree that my information will be used to find work for me. The Shram Setu team can contact me.">मैं सहमत हूं कि मेरी जानकारी काम दिलाने के लिए उपयोग की जाएगी। श्रम सेतु की टीम मुझसे संपर्क कर सकती है।</label>
+      </div>
+
+      <div id="submit-error" class="form-error" style="font-size:15px;margin-bottom:var(--space-3);"></div>
+
+      <button type="submit" class="btn btn-accent btn-lg btn-full" id="register-btn">
+        <span id="register-btn-text" data-hi="रजिस्ट्रेशन करें →" data-en="Register →">रजिस्ट्रेशन करें →</span>
+        <span id="register-spinner" class="spinner" hidden></span>
+      </button>
+
+    </form>
+  </div>
+</main>
+
+<a href="https://wa.me/91XXXXXXXXXX?text=नमस्ते" class="whatsapp-float" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script src="/js/lang.js" defer></script>
+<script src="/js/register.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="श्रम सेतु — मजदूरों और कामगारों के लिए मुफ्त डिजिटल मंच। काम ढूंढें, समस्या दर्ज करें, कानूनी सहायता पाएं।">
+  <title>श्रम सेतु | Labor Bridge — Blue-Collar Workers Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+</head>
+<body>
+
+<!-- ── Navbar ──────────────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="/" class="navbar-logo">
+      <div>
+        <div class="logo-text">श्रम सेतु</div>
+        <div class="logo-sub">Labor Bridge</div>
+      </div>
+    </a>
+
+    <nav class="navbar-nav">
+      <a href="/" data-hi="होम" data-en="Home">होम</a>
+      <a href="#services" data-hi="सेवाएं" data-en="Services">सेवाएं</a>
+      <a href="#how-it-works" data-hi="कैसे काम करता है" data-en="How it works">कैसे काम करता है</a>
+      <a href="/register.html" data-hi="मजदूर बनें" data-en="Join as Worker">मजदूर बनें</a>
+      <a href="#faq" data-hi="सवाल-जवाब" data-en="FAQ">सवाल-जवाब</a>
+    </nav>
+
+    <div class="navbar-actions">
+      <div class="lang-toggle">
+        <button data-lang="hi" class="active">हिं</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <a href="/form.html" class="btn btn-primary btn-sm" data-hi="समस्या दर्ज करें" data-en="Submit Issue">समस्या दर्ज करें</a>
+      <button class="navbar-menu-btn" id="menu-toggle" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="/" data-hi="होम" data-en="Home">होम</a>
+  <a href="#services" data-hi="सेवाएं" data-en="Services">सेवाएं</a>
+  <a href="#how-it-works" data-hi="कैसे काम करता है" data-en="How it works">कैसे काम करता है</a>
+  <a href="/register.html" data-hi="मजदूर रजिस्ट्रेशन" data-en="Worker Registration">मजदूर रजिस्ट्रेशन</a>
+  <a href="#faq" data-hi="सवाल-जवाब" data-en="FAQ">सवाल-जवाब</a>
+  <a href="/form.html" class="btn btn-primary btn-full" style="margin-top:12px" data-hi="समस्या दर्ज करें" data-en="Submit Issue">समस्या दर्ज करें</a>
+</div>
+
+<!-- ── Hero ─────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+        <span data-hi="भारत का नंबर 1 श्रमिक मंच" data-en="India's Trusted Labor Platform">भारत का नंबर 1 श्रमिक मंच</span>
+      </div>
+      <h1 class="hero-headline" data-hi="आपका काम, आपका हक — हम आपके साथ हैं" data-en="Your Work, Your Rights — We're With You">आपका काम, आपका हक — हम आपके साथ हैं</h1>
+      <p class="hero-sub" data-hi="मजदूरी का पैसा नहीं मिला? काम चाहिए? कानूनी सलाह चाहिए? श्रम सेतु पर अपनी समस्या दर्ज करें और 24 घंटे में जवाब पाएं — बिल्कुल मुफ्त।" data-en="Didn't get your wages? Need work? Need legal advice? Register your issue on Shram Setu and get a response within 24 hours — completely free.">मजदूरी का पैसा नहीं मिला? काम चाहिए? कानूनी सलाह चाहिए? श्रम सेतु पर अपनी समस्या दर्ज करें और 24 घंटे में जवाब पाएं — बिल्कुल मुफ्त।</p>
+      <div class="hero-actions">
+        <a href="/form.html" class="btn btn-accent btn-lg" data-hi="अभी समस्या दर्ज करें" data-en="Submit Your Issue Now">अभी समस्या दर्ज करें</a>
+        <a href="https://wa.me/91XXXXXXXXXX?text=नमस्ते%2C%20मुझे%20मदद%20चाहिए" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          <span data-hi="WhatsApp पर बात करें" data-en="Chat on WhatsApp">WhatsApp पर बात करें</span>
+        </a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3 style="color:#fff;margin-bottom:var(--space-3);" data-hi="हमारी पहुंच" data-en="Our Reach">हमारी पहुंच</h3>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">12,000+</div><div class="label" data-hi="पंजीकृत मजदूर" data-en="Registered Workers">पंजीकृत मजदूर</div></div>
+        <div class="hero-stat"><div class="num">8,500+</div><div class="label" data-hi="समस्याएं हल" data-en="Issues Resolved">समस्याएं हल</div></div>
+        <div class="hero-stat"><div class="num">120+</div><div class="label" data-hi="शहर" data-en="Cities">शहर</div></div>
+        <div class="hero-stat"><div class="num">98%</div><div class="label" data-hi="संतुष्ट उपयोगकर्ता" data-en="Satisfied Users">संतुष्ट उपयोगकर्ता</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Trust Strip ───────────────────────────────────────────────── -->
+<section style="background:var(--color-bg);border-bottom:1px solid var(--color-border);">
+  <div class="container">
+    <div class="trust-strip">
+      <div class="trust-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span data-hi="बिल्कुल मुफ्त" data-en="Completely Free">बिल्कुल मुफ्त</span>
+      </div>
+      <div class="trust-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        <span data-hi="सत्यापित सहायक" data-en="Verified Helpers">सत्यापित सहायक</span>
+      </div>
+      <div class="trust-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        <span data-hi="जानकारी सुरक्षित" data-en="Data is Safe">जानकारी सुरक्षित</span>
+      </div>
+      <div class="trust-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span data-hi="24 घंटे में जवाब" data-en="Reply in 24 Hours">24 घंटे में जवाब</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Services ─────────────────────────────────────────────────── -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline" data-hi="हमारी सेवाएं" data-en="Our Services">हमारी सेवाएं</span>
+      <h2 data-hi="आपकी हर जरूरत के लिए" data-en="For Every Need of Yours">आपकी हर जरूरत के लिए</h2>
+      <p data-hi="चाहे मजदूरी का पैसा अटका हो, काम की जरूरत हो, या कानूनी सलाह चाहिए — हम सब में मदद करते हैं।" data-en="Whether wages are stuck, you need work, or legal advice — we help with everything.">चाहे मजदूरी का पैसा अटका हो, काम की जरूरत हो, या कानूनी सलाह चाहिए — हम सब में मदद करते हैं।</p>
+    </div>
+    <div class="services-grid">
+      <a href="/form.html?type=legal" class="service-card">
+        <div class="icon-wrap" style="background:#E8F5E9;">⚖️</div>
+        <h3 data-hi="कानूनी सहायता" data-en="Legal Aid">कानूनी सहायता</h3>
+        <p data-hi="श्रम कानून, ठेका विवाद, PF/ESI शिकायत — मुफ्त कानूनी मार्गदर्शन।" data-en="Labor law, contract disputes, PF/ESI complaints — free legal guidance.">श्रम कानून, ठेका विवाद, PF/ESI शिकायत — मुफ्त कानूनी मार्गदर्शन।</p>
+      </a>
+      <a href="/form.html?type=labor" class="service-card">
+        <div class="icon-wrap" style="background:#E3F2FD;">🔨</div>
+        <h3 data-hi="काम दिलवाएं" data-en="Find Work">काम दिलवाएं</h3>
+        <p data-hi="प्लंबिंग, इलेक्ट्रिकल, निर्माण, सफाई — आपके शहर में काम।" data-en="Plumbing, electrical, construction, cleaning — work in your city.">प्लंबिंग, इलेक्ट्रिकल, निर्माण, सफाई — आपके शहर में काम।</p>
+      </a>
+      <a href="/form.html?type=service" class="service-card">
+        <div class="icon-wrap" style="background:#FFF3E0;">🏗️</div>
+        <h3 data-hi="साइट कार्य" data-en="Site Work">साइट कार्य</h3>
+        <p data-hi="निर्माण साइट के लिए कुशल मजदूर ढूंढें या काम पाएं।" data-en="Find skilled workers for construction sites or get work.">निर्माण साइट के लिए कुशल मजदूर ढूंढें या काम पाएं।</p>
+      </a>
+      <a href="/form.html?type=payment" class="service-card">
+        <div class="icon-wrap" style="background:#FCE4EC;">💰</div>
+        <h3 data-hi="वेतन विवाद" data-en="Wage Dispute">वेतन विवाद</h3>
+        <p data-hi="पैसे नहीं मिले? ठेकेदार ने धोखा दिया? हम आपकी आवाज उठाएंगे।" data-en="Not paid? Contractor cheated? We'll raise your voice.">पैसे नहीं मिले? ठेकेदार ने धोखा दिया? हम आपकी आवाज उठाएंगे।</p>
+      </a>
+      <a href="/form.html?type=complaint" class="service-card">
+        <div class="icon-wrap" style="background:#EDE7F6;">📋</div>
+        <h3 data-hi="शिकायत दर्ज करें" data-en="File Complaint">शिकायत दर्ज करें</h3>
+        <p data-hi="काम की जगह पर शोषण, असुरक्षित माहौल — शिकायत दर्ज करें।" data-en="Exploitation at workplace, unsafe conditions — file a complaint.">काम की जगह पर शोषण, असुरक्षित माहौल — शिकायत दर्ज करें।</p>
+      </a>
+      <a href="/form.html?type=document" class="service-card">
+        <div class="icon-wrap" style="background:#E0F7FA;">📄</div>
+        <h3 data-hi="दस्तावेज सहायता" data-en="Document Help">दस्तावेज सहायता</h3>
+        <p data-hi="श्रम कार्ड, ठेका पत्र, पहचान पत्र — दस्तावेज बनवाने में मदद।" data-en="Labour card, contract letter, identity documents — help with paperwork.">श्रम कार्ड, ठेका पत्र, पहचान पत्र — दस्तावेज बनवाने में मदद।</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── How it Works ─────────────────────────────────────────────── -->
+<section class="section section-alt" id="how-it-works">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline" data-hi="प्रक्रिया" data-en="Process">प्रक्रिया</span>
+      <h2 data-hi="कैसे काम करता है श्रम सेतु?" data-en="How Does Shram Setu Work?">कैसे काम करता है श्रम सेतु?</h2>
+      <p data-hi="सिर्फ तीन आसान कदम — और आपकी मदद शुरू।" data-en="Just three easy steps — and help begins.">सिर्फ तीन आसान कदम — और आपकी मदद शुरू।</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <h3 data-hi="फॉर्म भरें" data-en="Fill the Form">फॉर्म भरें</h3>
+        <p data-hi="अपनी समस्या या जरूरत हमारे आसान हिंदी फॉर्म में दर्ज करें। फोन नंबर और शहर बताएं। सिर्फ 3 मिनट।" data-en="Register your problem or need in our easy Hindi form. Provide your phone number and city. Just 3 minutes.">अपनी समस्या या जरूरत हमारे आसान हिंदी फॉर्म में दर्ज करें। फोन नंबर और शहर बताएं। सिर्फ 3 मिनट।</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <h3 data-hi="टीम जांचेगी" data-en="Our Team Reviews">टीम जांचेगी</h3>
+        <p data-hi="हमारी टीम आपकी समस्या को 24 घंटे के अंदर जांचेगी और सही मदद तलाशेगी। आपको WhatsApp या कॉल पर जानकारी मिलेगी।" data-en="Our team will review your issue within 24 hours and find the right help. You'll be informed via WhatsApp or call.">हमारी टीम आपकी समस्या को 24 घंटे के अंदर जांचेगी और सही मदद तलाशेगी। आपको WhatsApp या कॉल पर जानकारी मिलेगी।</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <h3 data-hi="समाधान पाएं" data-en="Get Resolution">समाधान पाएं</h3>
+        <p data-hi="सत्यापित सहायक, कानूनी सलाहकार या काम देने वाला — आपसे जुड़ेगा और समस्या हल होगी।" data-en="A verified helper, legal advisor, or employer will connect with you and resolve the issue.">सत्यापित सहायक, कानूनी सलाहकार या काम देने वाला — आपसे जुड़ेगा और समस्या हल होगी।</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:var(--space-5);">
+      <a href="/form.html" class="btn btn-primary btn-lg" data-hi="अभी शुरू करें →" data-en="Get Started →">अभी शुरू करें →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Join as Labor ─────────────────────────────────────────────── -->
+<section class="join-section">
+  <div class="container join-inner">
+    <div>
+      <h2 data-hi="क्या आप मजदूर हैं? रजिस्टर करें और काम पाएं!" data-en="Are You a Worker? Register and Find Work!">क्या आप मजदूर हैं? रजिस्टर करें और काम पाएं!</h2>
+      <p data-hi="प्लंबर, इलेक्ट्रिशियन, राजमिस्त्री, पेंटर, सफाई कर्मी — सभी के लिए काम। मुफ्त रजिस्ट्रेशन, सत्यापित लीड्स।" data-en="Plumber, electrician, mason, painter, cleaner — work for all. Free registration, verified leads.">प्लंबर, इलेक्ट्रिशियन, राजमिस्त्री, पेंटर, सफाई कर्मी — सभी के लिए काम। मुफ्त रजिस्ट्रेशन, सत्यापित लीड्स।</p>
+      <div class="join-perks">
+        <div class="join-perk">✅ <span data-hi="मुफ्त रजिस्ट्रेशन" data-en="Free Registration">मुफ्त रजिस्ट्रेशन</span></div>
+        <div class="join-perk">✅ <span data-hi="काम की गारंटी" data-en="Work Guarantee">काम की गारंटी</span></div>
+        <div class="join-perk">✅ <span data-hi="कानूनी सुरक्षा" data-en="Legal Protection">कानूनी सुरक्षा</span></div>
+        <div class="join-perk">✅ <span data-hi="WhatsApp ग्रुप" data-en="WhatsApp Group">WhatsApp ग्रुप</span></div>
+      </div>
+    </div>
+    <div>
+      <a href="/register.html" class="btn btn-lg" style="background:#fff;color:var(--color-accent);font-size:18px;padding:16px 36px;" data-hi="मजदूर के रूप में जुड़ें →" data-en="Join as Worker →">मजदूर के रूप में जुड़ें →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Testimonials ──────────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline" data-hi="हमारे उपयोगकर्ता" data-en="Our Users">हमारे उपयोगकर्ता</span>
+      <h2 data-hi="लोग क्या कहते हैं?" data-en="What Do People Say?">लोग क्या कहते हैं?</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text" data-hi='"मेरा 3 महीने का वेतन रुका था। श्रम सेतु की मदद से एक हफ्ते में पैसे मिल गए। बहुत शुक्रिया।"' data-en='"My 3 months wages were stuck. With Shram Setu\'s help, I got the money in a week. Many thanks."'>"मेरा 3 महीने का वेतन रुका था। श्रम सेतु की मदद से एक हफ्ते में पैसे मिल गए। बहुत शुक्रिया।"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">र</div>
+          <div><div class="name">रमेश कुमार</div><div class="city" data-hi="दिल्ली, राजमिस्त्री" data-en="Delhi, Mason">दिल्ली, राजमिस्त्री</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text" data-hi='"मुंबई में काम ढूंढ रहा था। रजिस्ट्रेशन के 2 दिन बाद ही 3 कंपनियों से कॉल आया। अब पक्की नौकरी है।"' data-en='"Was looking for work in Mumbai. Got calls from 3 companies just 2 days after registration. Now have a permanent job."'>"मुंबई में काम ढूंढ रहा था। रजिस्ट्रेशन के 2 दिन बाद ही 3 कंपनियों से कॉल आया। अब पक्की नौकरी है।"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">स</div>
+          <div><div class="name">सुरेश यादव</div><div class="city" data-hi="मुंबई, इलेक्ट्रिशियन" data-en="Mumbai, Electrician">मुंबई, इलेक्ट्रिशियन</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★☆</div>
+        <p class="testimonial-text" data-hi='"ठेकेदार ने पीएफ नहीं काटा था। श्रम सेतु ने कानूनी सलाह दी और श्रम विभाग में शिकायत दर्ज करवाई। बहुत मदद मिली।"' data-en='"The contractor had not deducted PF. Shram Setu provided legal advice and got a complaint filed with the Labour Department. Very helpful."'>"ठेकेदार ने पीएफ नहीं काटा था। श्रम सेतु ने कानूनी सलाह दी और श्रम विभाग में शिकायत दर्ज करवाई। बहुत मदद मिली।"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">प</div>
+          <div><div class="name">प्रकाश मेहता</div><div class="city" data-hi="अहमदाबाद, फैक्ट्री कर्मी" data-en="Ahmedabad, Factory Worker">अहमदाबाद, फैक्ट्री कर्मी</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ──────────────────────────────────────────────────────── -->
+<section class="section section-alt" id="faq">
+  <div class="container" style="max-width:720px;">
+    <div class="section-header">
+      <span class="overline" data-hi="सवाल-जवाब" data-en="FAQ">सवाल-जवाब</span>
+      <h2 data-hi="अक्सर पूछे जाने वाले सवाल" data-en="Frequently Asked Questions">अक्सर पूछे जाने वाले सवाल</h2>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-btn" aria-expanded="false">
+        <span data-hi="क्या श्रम सेतु बिल्कुल मुफ्त है?" data-en="Is Shram Setu completely free?">क्या श्रम सेतु बिल्कुल मुफ्त है?</span>
+        <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="accordion-body" data-hi="हां, श्रम सेतु मजदूरों और आम नागरिकों के लिए बिल्कुल मुफ्त है। रजिस्ट्रेशन, समस्या दर्ज करना, कानूनी सलाह — सब मुफ्त। कभी कोई शुल्क नहीं लिया जाएगा।" data-en="Yes, Shram Setu is completely free for workers and citizens. Registration, filing issues, legal advice — all free. No charges will ever be taken.">हां, श्रम सेतु मजदूरों और आम नागरिकों के लिए बिल्कुल मुफ्त है। रजिस्ट्रेशन, समस्या दर्ज करना, कानूनी सलाह — सब मुफ्त। कभी कोई शुल्क नहीं लिया जाएगा।</div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-btn" aria-expanded="false">
+        <span data-hi="कितने समय में जवाब मिलेगा?" data-en="How long until I get a response?">कितने समय में जवाब मिलेगा?</span>
+        <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="accordion-body" data-hi="सामान्य समस्याओं में 24 घंटे, जरूरी मामलों में 4-6 घंटे। आपको WhatsApp या फोन पर जानकारी दी जाएगी।" data-en="24 hours for regular issues, 4-6 hours for urgent cases. You will be informed via WhatsApp or phone.">सामान्य समस्याओं में 24 घंटे, जरूरी मामलों में 4-6 घंटे। आपको WhatsApp या फोन पर जानकारी दी जाएगी।</div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-btn" aria-expanded="false">
+        <span data-hi="क्या मुझे कोई अकाउंट बनाना होगा?" data-en="Do I need to create an account?">क्या मुझे कोई अकाउंट बनाना होगा?</span>
+        <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="accordion-body" data-hi="नहीं! अकाउंट बनाने की कोई जरूरत नहीं। बस फॉर्म भरें और अपना मोबाइल नंबर दें। हम सीधे आपसे संपर्क करेंगे।" data-en="No! There's no need to create an account. Just fill the form and provide your mobile number. We will contact you directly.">नहीं! अकाउंट बनाने की कोई जरूरत नहीं। बस फॉर्म भरें और अपना मोबाइल नंबर दें। हम सीधे आपसे संपर्क करेंगे।</div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-btn" aria-expanded="false">
+        <span data-hi="मजदूर रजिस्ट्रेशन कैसे काम करता है?" data-en="How does worker registration work?">मजदूर रजिस्ट्रेशन कैसे काम करता है?</span>
+        <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="accordion-body" data-hi="फॉर्म भरें → पहचान पत्र अपलोड करें → हमारी टीम सत्यापित करेगी (24-48 घंटे) → सत्यापन के बाद आपको काम की जानकारी WhatsApp पर मिलने लगेगी।" data-en="Fill the form → Upload ID proof → Our team will verify (24-48 hours) → After verification, work leads will start coming via WhatsApp.">फॉर्म भरें → पहचान पत्र अपलोड करें → हमारी टीम सत्यापित करेगी (24-48 घंटे) → सत्यापन के बाद आपको काम की जानकारी WhatsApp पर मिलने लगेगी।</div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-btn" aria-expanded="false">
+        <span data-hi="मेरी जानकारी सुरक्षित है?" data-en="Is my information secure?">मेरी जानकारी सुरक्षित है?</span>
+        <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="accordion-body" data-hi="हां। आपकी जानकारी केवल समस्या हल करने के लिए उपयोग की जाती है। इसे किसी तीसरे पक्ष के साथ नहीं बांटा जाता। हम डेटा सुरक्षा का पूरा ध्यान रखते हैं।" data-en="Yes. Your information is used only for resolving your issue. It is not shared with any third party. We take full care of data security.">हां। आपकी जानकारी केवल समस्या हल करने के लिए उपयोग की जाती है। इसे किसी तीसरे पक्ष के साथ नहीं बांटा जाता। हम डेटा सुरक्षा का पूरा ध्यान रखते हैं।</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer CTA ────────────────────────────────────────────────── -->
+<section class="footer-cta">
+  <div class="container">
+    <h2 data-hi="आज ही मदद लें — मुफ्त, तेज, भरोसेमंद" data-en="Get Help Today — Free, Fast, Trusted">आज ही मदद लें — मुफ्त, तेज, भरोसेमंद</h2>
+    <p data-hi="लाखों मजदूर पहले से हमसे जुड़े हैं। आप भी जुड़ें।" data-en="Millions of workers are already connected with us. Join them.">लाखों मजदूर पहले से हमसे जुड़े हैं। आप भी जुड़ें।</p>
+    <div class="footer-cta-actions">
+      <a href="/form.html" class="btn btn-lg" style="background:#fff;color:var(--color-primary);" data-hi="समस्या दर्ज करें" data-en="Submit Issue">समस्या दर्ज करें</a>
+      <a href="https://wa.me/91XXXXXXXXXX?text=नमस्ते" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        WhatsApp
+      </a>
+      <a href="tel:+91XXXXXXXXXX" class="btn btn-lg" style="background:rgba(255,255,255,0.15);color:#fff;border:2px solid rgba(255,255,255,0.4);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.29 6.29l1.28-1.28a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        <span data-hi="अभी कॉल करें" data-en="Call Now">अभी कॉल करें</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ────────────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text">श्रम सेतु</div>
+        <p data-hi="भारत के मजदूरों और कामगारों के लिए एक मुफ्त डिजिटल मंच। काम ढूंढें, समस्या सुलझाएं, अपना हक पाएं।" data-en="A free digital platform for India's workers and laborers. Find work, solve problems, get your rights.">भारत के मजदूरों और कामगारों के लिए एक मुफ्त डिजिटल मंच। काम ढूंढें, समस्या सुलझाएं, अपना हक पाएं।</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-hi="त्वरित लिंक" data-en="Quick Links">त्वरित लिंक</h4>
+        <a href="/form.html" data-hi="समस्या दर्ज करें" data-en="Submit Issue">समस्या दर्ज करें</a>
+        <a href="/register.html" data-hi="मजदूर रजिस्ट्रेशन" data-en="Worker Registration">मजदूर रजिस्ट्रेशन</a>
+        <a href="#faq" data-hi="सवाल-जवाब" data-en="FAQ">सवाल-जवाब</a>
+        <a href="/admin/" data-hi="एडमिन" data-en="Admin">एडमिन</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-hi="संपर्क" data-en="Contact">संपर्क</h4>
+        <a href="tel:+91XXXXXXXXXX">📞 +91-XXXX-XXXXXX</a>
+        <a href="https://wa.me/91XXXXXXXXXX">💬 WhatsApp</a>
+        <a href="mailto:help@shramsetu.in">✉️ help@shramsetu.in</a>
+        <a href="#" data-hi="गोपनीयता नीति" data-en="Privacy Policy">गोपनीयता नीति</a>
+        <a href="#" data-hi="सेवा शर्तें" data-en="Terms of Service">सेवा शर्तें</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-hi="© 2026 श्रम सेतु। सर्वाधिकार सुरक्षित।" data-en="© 2026 Shram Setu. All rights reserved.">© 2026 श्रम सेतु। सर्वाधिकार सुरक्षित।</span>
+      <span data-hi="भारत में बना, मजदूरों के लिए बना 🇮🇳" data-en="Made in India, Built for Workers 🇮🇳">भारत में बना, मजदूरों के लिए बना 🇮🇳</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/91XXXXXXXXXX?text=नमस्ते%2C%20मुझे%20मदद%20चाहिए" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp पर बात करें">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script src="/js/lang.js" defer></script>
+<script>
+  // Mobile menu toggle
+  document.getElementById('menu-toggle')?.addEventListener('click', () => {
+    document.getElementById('mobile-menu')?.classList.toggle('open');
+  });
+  // Close menu on link click
+  document.querySelectorAll('#mobile-menu a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('mobile-menu')?.classList.remove('open'));
+  });
+  // Accordion
+  document.querySelectorAll('.accordion-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.accordion-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+      btn.setAttribute('aria-expanded', String(!expanded));
+    });
+  });
+</script>
+</body>
+</html>

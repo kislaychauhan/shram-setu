@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>धन्यवाद! | श्रम सेतु</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <style>
+    .thankyou-hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 50%, #E3F2FD 100%);
+      padding: var(--space-5) var(--space-3);
+    }
+    .thankyou-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: var(--space-6) var(--space-5);
+      box-shadow: 0 8px 40px rgba(0,0,0,0.10);
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+    }
+    .checkmark-circle {
+      width: 88px; height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #34A853, #1B5E20);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--space-4);
+      box-shadow: 0 4px 24px rgba(52,168,83,0.35);
+      animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .ticket-box {
+      background: var(--color-surface);
+      border: 2px dashed var(--color-primary);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      margin: var(--space-4) 0;
+    }
+    .ticket-id {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--color-primary);
+      letter-spacing: 2px;
+      font-family: 'Inter', monospace;
+    }
+    .ticket-label {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      margin-top: 4px;
+    }
+    .next-steps {
+      text-align: left;
+      background: var(--color-primary-light);
+      border-radius: var(--radius);
+      padding: var(--space-4);
+      margin: var(--space-4) 0;
+    }
+    .next-steps h4 { color: var(--color-primary); margin-bottom: var(--space-2); }
+    .next-steps ol { padding-left: 20px; }
+    .next-steps li { margin-bottom: 8px; font-size: 15px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="/" class="navbar-logo"><div class="logo-text">श्रम सेतु</div></a>
+    <a href="/" class="btn btn-ghost btn-sm" data-hi="← होम" data-en="← Home">← होम</a>
+  </div>
+</nav>
+
+<div class="thankyou-hero">
+  <div class="thankyou-card" id="thankyou-card">
+    <!-- Loaded by JS based on type param -->
+  </div>
+</div>
+
+<a href="https://wa.me/91XXXXXXXXXX?text=नमस्ते" class="whatsapp-float" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script src="/js/lang.js" defer></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const type = params.get('type') || 'submission';
+    const ticket = params.get('ticket') || '';
+    const name = decodeURIComponent(params.get('name') || '');
+    const workerId = params.get('id') || '';
+
+    const card = document.getElementById('thankyou-card');
+
+    if (type === 'worker') {
+      card.innerHTML = `
+        <div class="checkmark-circle">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h1 style="font-size:clamp(22px,5vw,32px);margin-bottom:var(--space-2);" data-hi="बधाई हो${name ? ', ' + name : ''}!" data-en="Congratulations${name ? ', ' + name : ''}!">बधाई हो${name ? ', ' + name : ''}! 🎉</h1>
+        <p style="color:var(--color-text-muted);margin-bottom:var(--space-2);" data-hi="आपका रजिस्ट्रेशन हो गया है।" data-en="Your registration is complete.">आपका रजिस्ट्रेशन हो गया है।</p>
+
+        <div class="ticket-box">
+          <div class="ticket-label" data-hi="आपकी Worker ID" data-en="Your Worker ID">आपकी Worker ID</div>
+          <div class="ticket-id">WKR-${String(workerId).padStart(5,'0')}</div>
+          <div class="ticket-label" style="margin-top:8px;" data-hi="इसे संभालकर रखें" data-en="Keep this safe">इसे संभालकर रखें</div>
+        </div>
+
+        <div class="next-steps">
+          <h4 data-hi="अब क्या होगा?" data-en="What Happens Next?">अब क्या होगा?</h4>
+          <ol>
+            <li data-hi="हमारी टीम 24-48 घंटे में आपकी जानकारी सत्यापित करेगी।" data-en="Our team will verify your information in 24-48 hours.">हमारी टीम 24-48 घंटे में आपकी जानकारी सत्यापित करेगी।</li>
+            <li data-hi="सत्यापन के बाद आपको WhatsApp पर संदेश मिलेगा।" data-en="After verification, you'll receive a WhatsApp message.">सत्यापन के बाद आपको WhatsApp पर संदेश मिलेगा।</li>
+            <li data-hi="काम के अवसर सीधे WhatsApp पर भेजे जाएंगे।" data-en="Work opportunities will be sent directly on WhatsApp.">काम के अवसर सीधे WhatsApp पर भेजे जाएंगे।</li>
+          </ol>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:var(--space-2);">
+          <a href="https://wa.me/91XXXXXXXXXX?text=नमस्ते%2C%20मेरी%20Worker%20ID%20है%20WKR-${String(workerId).padStart(5,'0')}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg btn-full">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            <span data-hi="WhatsApp पर संपर्क करें" data-en="Contact on WhatsApp">WhatsApp पर संपर्क करें</span>
+          </a>
+          <a href="/" class="btn btn-outline btn-full" data-hi="होम पर जाएं" data-en="Go Home">होम पर जाएं</a>
+        </div>
+      `;
+    } else {
+      card.innerHTML = `
+        <div class="checkmark-circle">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h1 style="font-size:clamp(22px,5vw,32px);margin-bottom:var(--space-2);" data-hi="शुक्रिया${name ? ', ' + name : ''}!" data-en="Thank You${name ? ', ' + name : ''}!">शुक्रिया${name ? ', ' + name : ''}! 🙏</h1>
+        <p style="color:var(--color-text-muted);margin-bottom:var(--space-2);" data-hi="आपकी समस्या दर्ज हो गई है।" data-en="Your issue has been registered.">आपकी समस्या दर्ज हो गई है।</p>
+
+        <div class="ticket-box">
+          <div class="ticket-label" data-hi="आपका टिकट नंबर" data-en="Your Ticket Number">आपका टिकट नंबर</div>
+          <div class="ticket-id">${ticket}</div>
+          <div class="ticket-label" style="margin-top:8px;" data-hi="इसे संभालकर रखें — इससे आप अपनी समस्या ट्रैक कर सकते हैं।" data-en="Keep this safe — you can use it to track your issue.">इसे संभालकर रखें — इससे आप अपनी समस्या ट्रैक कर सकते हैं।</div>
+        </div>
+
+        <div class="next-steps">
+          <h4 data-hi="अब क्या होगा?" data-en="What Happens Next?">अब क्या होगा?</h4>
+          <ol>
+            <li data-hi="हमारी टीम 24 घंटे में आपकी समस्या देखेगी।" data-en="Our team will review your issue within 24 hours.">हमारी टीम 24 घंटे में आपकी समस्या देखेगी।</li>
+            <li data-hi="सही सहायक या विशेषज्ञ को आपकी समस्या भेजी जाएगी।" data-en="Your issue will be sent to the right helper or expert.">सही सहायक या विशेषज्ञ को आपकी समस्या भेजी जाएगी।</li>
+            <li data-hi="आपको WhatsApp या फोन पर जानकारी दी जाएगी।" data-en="You will be informed via WhatsApp or phone.">आपको WhatsApp या फोन पर जानकारी दी जाएगी।</li>
+          </ol>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:var(--space-2);">
+          <a href="https://wa.me/91XXXXXXXXXX?text=नमस्ते%2C%20मेरा%20टिकट%20नंबर%20${encodeURIComponent(ticket)}%20है।%20कृपया%20मदद%20करें।" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg btn-full">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            <span data-hi="WhatsApp पर फॉलो करें" data-en="Follow Up on WhatsApp">WhatsApp पर फॉलो करें</span>
+          </a>
+          <a href="/form.html" class="btn btn-outline btn-full" data-hi="नई समस्या दर्ज करें" data-en="Submit New Issue">नई समस्या दर्ज करें</a>
+          <a href="/" class="btn btn-ghost btn-full" data-hi="होम पर जाएं" data-en="Go Home">होम पर जाएं</a>
+        </div>
+      `;
+    }
+
+    // Re-apply lang since content was injected
+    const lang = localStorage.getItem('shram_lang') || 'hi';
+    if (window.setLang) window.setLang(lang);
+  });
+</script>
+</body>
+</html>
